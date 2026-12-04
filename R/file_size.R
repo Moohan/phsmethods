@@ -93,7 +93,9 @@ file_size <- function(filepath = getwd(), pattern = NULL) {
   }
 
   if (!inherits(pattern, c("character", "NULL"))) {
-    cli::cli_abort("{.arg pattern} must be a {.cls character}, not a {.cls {class(pattern)}}.")
+    cli::cli_abort(
+      "{.arg pattern} must be a {.cls character}, not a {.cls {class(pattern)}}."
+    )
   }
 
   file_list <- list.files(path = filepath, pattern = pattern)

@@ -8,10 +8,13 @@
 #' NULL (TRUE) or to throw an exception (FALSE). Default = TRUE.
 #' @keywords internal
 #' @noRd
-make_inheritance_checks <- function(arguments,
-                                    target_classes,
-                                    ignore_null = TRUE) {
-  caller_func <- ifelse(length(sys.calls()) > 1,
+make_inheritance_checks <- function(
+  arguments,
+  target_classes,
+  ignore_null = TRUE
+) {
+  caller_func <- ifelse(
+    length(sys.calls()) > 1,
     deparse(sys.calls()[[sys.nframe() - 1]]),
     NA
   )
@@ -36,8 +39,15 @@ make_inheritance_checks <- function(arguments,
         )
       }
     }
-    if (!inherits(arguments[[argument]], target_classes) & !is.null(arguments[[argument]])) {
-      return(stringr::str_glue("{.arg {% argument %}} has class {.cls {% class(arguments[[argument]]) %}}, but must be {cli::qty(target_classes)} {?any of }{.cls {target_classes}}.", .open = "{%", .close = "%}"))
+    if (
+      !inherits(arguments[[argument]], target_classes) &
+        !is.null(arguments[[argument]])
+    ) {
+      return(stringr::str_glue(
+        "{.arg {% argument %}} has class {.cls {% class(arguments[[argument]]) %}}, but must be {cli::qty(target_classes)} {?any of }{.cls {target_classes}}.",
+        .open = "{%",
+        .close = "%}"
+      ))
     }
   })
   names(failures) <- names(arguments)

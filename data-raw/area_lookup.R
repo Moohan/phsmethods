@@ -13,7 +13,6 @@
 ### This code should run successfully on RStudio server
 ### It may time out on RStudio desktop due to network security settings
 
-
 library(SPARQL)
 library(magrittr)
 
@@ -52,15 +51,17 @@ area_lookup %>%
 # I did't see an easier solution than googling the codes of the areas with
 # problem names, finding out what the real names are, and manually changing them
 area_lookup %<>%
-  dplyr::mutate(area_name = dplyr::case_when(
-    geo_code == "S13002605" ~ "Ste\U00F2rnabhagh a Deas",
-    geo_code == "S13002606" ~ "Ste\U00F2rnabhagh a Tuath",
-    geo_code == "S13002672" ~ "Eilean a' Ch\U00E8o",
-    geo_code == "S13002891" ~ "Annandale East and Eskdale",
-    geo_code == "S13002936" ~ "Bo'ness and Blackness",
-    geo_code == "S13002999" ~ "Eilean a' Ch\U00E8o",
-    TRUE ~ area_name
-  ))
+  dplyr::mutate(
+    area_name = dplyr::case_when(
+      geo_code == "S13002605" ~ "Ste\U00F2rnabhagh a Deas",
+      geo_code == "S13002606" ~ "Ste\U00F2rnabhagh a Tuath",
+      geo_code == "S13002672" ~ "Eilean a' Ch\U00E8o",
+      geo_code == "S13002891" ~ "Annandale East and Eskdale",
+      geo_code == "S13002936" ~ "Bo'ness and Blackness",
+      geo_code == "S13002999" ~ "Eilean a' Ch\U00E8o",
+      TRUE ~ area_name
+    )
+  )
 
 # Manually add some additional codes which aren't present in the lookup file
 other_areas <- tibble::tibble(

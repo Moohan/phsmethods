@@ -17,17 +17,20 @@ test_that("sex_from_chi returns expected simple results", {
 
   # Don't check the CHI
   expect_equal(
-    sex_from_chi(c(
-      "0101011237",
-      "0101336489",
-      "0101405073",
-      "0101625707",
-      "0113201234",
-      "123456789",
-      "12345678900",
-      "010120123?",
-      NA
-    ), chi_check = FALSE),
+    sex_from_chi(
+      c(
+        "0101011237",
+        "0101336489",
+        "0101405073",
+        "0101625707",
+        "0113201234",
+        "123456789",
+        "12345678900",
+        "010120123?",
+        NA
+      ),
+      chi_check = FALSE
+    ),
     c(1, 2, 1, 2, 1, 1, 1, 1, NA)
   )
 })
@@ -63,17 +66,12 @@ test_that("sex_from_chi works with custom values", {
   )
 
   expect_error(
-    sex_from_chi("0101011237",
-      male_value = "M"
-    ),
+    sex_from_chi("0101011237", male_value = "M"),
     "`male_value` and `female_value` must be of the same class\\..*?$"
   )
 
   expect_error(
-    sex_from_chi("0101011237",
-      male_value = 1,
-      female_value = 2L
-    ),
+    sex_from_chi("0101011237", male_value = 1, female_value = 2L),
     "`male_value` and `female_value` must be of the same class\\..*?$"
   )
 })

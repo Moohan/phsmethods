@@ -70,7 +70,9 @@ as_percent <- function(x, digits = 2) {
     return(new_percent(x, digits))
   }
   if (!inherits(x, c("numeric", "integer", "logical"))) {
-    cli::cli_abort("{.arg x} must be a {.cls numeric} vector, not a {.cls {class(x)}} vector.")
+    cli::cli_abort(
+      "{.arg x} must be a {.cls numeric} vector, not a {.cls {class(x)}} vector."
+    )
   }
   new_percent(as.numeric(x), digits = digits)
 }
@@ -88,7 +90,9 @@ get_perc_digits <- function(x) {
 }
 round_half_up <- function(x, digits = 0) {
   if (!inherits(x, c("numeric", "integer", "logical"))) {
-    cli::cli_abort("{.arg x} must be a {.cls numeric} vector, not a {.cls {class(x)}} vector.")
+    cli::cli_abort(
+      "{.arg x} must be a {.cls numeric} vector, not a {.cls {class(x)}} vector."
+    )
   }
   x <- as.numeric(x)
   if (is.null(digits)) {
@@ -98,13 +102,11 @@ round_half_up <- function(x, digits = 0) {
   if (length(digits) == 1 && digits == Inf) {
     out <- x
   } else {
-    out <- (
-      trunc(
-        abs(x) * 10^digits + 0.5 +
-          sqrt(.Machine$double.eps)
-      ) /
-        (10^digits)
-    ) * sign(x)
+    out <- (trunc(
+      abs(x) * 10^digits + 0.5 + sqrt(.Machine$double.eps)
+    ) /
+      (10^digits)) *
+      sign(x)
 
     is_inf <- digits == Inf
 
@@ -119,7 +121,9 @@ round_half_up <- function(x, digits = 0) {
 }
 signif_half_up <- function(x, digits = 6) {
   if (!inherits(x, c("numeric", "integer", "logical"))) {
-    cli::cli_abort("{.arg x} must be a {.cls numeric} vector, not a {.cls {class(x)}} vector.")
+    cli::cli_abort(
+      "{.arg x} must be a {.cls numeric} vector, not a {.cls {class(x)}} vector."
+    )
   }
   x <- as.numeric(x)
   if (is.null(digits)) {
@@ -129,14 +133,21 @@ signif_half_up <- function(x, digits = 6) {
 }
 
 #' @export
-format.percent <- function(x, symbol = "%",
-                           trim = TRUE, big.mark = ",",
-                           digits = get_perc_digits(x),
-                           ...) {
+format.percent <- function(
+  x,
+  symbol = "%",
+  trim = TRUE,
+  big.mark = ",",
+  digits = get_perc_digits(x),
+  ...
+) {
   out <- stringr::str_c(
-    format(unclass(round(x, digits) * 100),
-      trim = trim, digits = NULL,
-      big.mark = big.mark, ...
+    format(
+      unclass(round(x, digits) * 100),
+      trim = trim,
+      digits = NULL,
+      big.mark = big.mark,
+      ...
     ),
     symbol
   )
@@ -151,9 +162,13 @@ as.character.percent <- function(x, digits = get_perc_digits(x), ...) {
   format(unname(x), digits = digits)
 }
 #' @export
-print.percent <- function(x, max = NULL, trim = TRUE,
-                          digits = get_perc_digits(x),
-                          ...) {
+print.percent <- function(
+  x,
+  max = NULL,
+  trim = TRUE,
+  digits = get_perc_digits(x),
+  ...
+) {
   out <- x
   N <- length(out)
   if (N == 0) {
@@ -169,7 +184,8 @@ print.percent <- function(x, max = NULL, trim = TRUE,
     out <- out[seq_len(max)]
     suffix <- stringr::str_c(
       " [ reached 'max' / getOption(\"max.print\") -- omitted",
-      N - max, "entries ]\n",
+      N - max,
+      "entries ]\n",
       sep = " "
     )
   }
@@ -186,7 +202,10 @@ print.percent <- function(x, max = NULL, trim = TRUE,
 #' @export
 c.percent <- function(...) {
   percents <- list(...)
-  out <- do.call(c, lapply(percents, function(x) `class<-`(x, setdiff(class(x), "percent"))))
+  out <- do.call(
+    c,
+    lapply(percents, function(x) `class<-`(x, setdiff(class(x), "percent")))
+  )
   new_percent(out, digits = get_perc_digits(percents[[1]]))
 }
 
@@ -202,7 +221,8 @@ rep.percent <- function(x, ...) {
 
 #' @export
 Math.percent <- function(x, ...) {
-  rounding_math <- switch(.Generic,
+  rounding_math <- switch(
+    .Generic,
     `floor` = ,
     `ceiling` = ,
     `trunc` = ,
@@ -212,10 +232,7 @@ Math.percent <- function(x, ...) {
   )
   x <- unclass(x)
 
-  if (switch(.Generic,
-    `sign` = TRUE,
-    FALSE
-  )) {
+  if (switch(.Generic, `sign` = TRUE, FALSE)) {
     NextMethod(.Generic)
   } else if (rounding_math) {
     x <- x * 100
@@ -234,7 +251,8 @@ Math.percent <- function(x, ...) {
 }
 #' @export
 Summary.percent <- function(x, ...) {
-  summary_math <- switch(.Generic,
+  summary_math <- switch(
+    .Generic,
     `sum` = ,
     `prod` = ,
     `min` = ,

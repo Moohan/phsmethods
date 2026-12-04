@@ -1,9 +1,12 @@
 test_that("Missing arguments produce an error", {
-  expect_error(age_calculate(
-    end = as.Date("2022-02-21"),
-    units = "years",
-    round_down = TRUE
-  ), regexp = "argument \"start\" is missing")
+  expect_error(
+    age_calculate(
+      end = as.Date("2022-02-21"),
+      units = "years",
+      round_down = TRUE
+    ),
+    regexp = "argument \"start\" is missing"
+  )
 })
 
 test_that("End defaults to current date when not supplied", {
@@ -18,43 +21,58 @@ test_that("End defaults to current date when not supplied", {
 })
 
 test_that("Invalid units produce an error", {
-  expect_error(age_calculate(
-    as.Date("2021-02-01"),
-    as.Date("2022-02-21"),
-    units = "days",
-    round_down = TRUE
-  ), regexp = "should be one of \"years\", \"months\"")
+  expect_error(
+    age_calculate(
+      as.Date("2021-02-01"),
+      as.Date("2022-02-21"),
+      units = "days",
+      round_down = TRUE
+    ),
+    regexp = "should be one of \"years\", \"months\""
+  )
 })
 
 test_that("NA values in start or end ", {
-  expect_equal(age_calculate(
-    as.Date(c(NA)),
-    as.Date("2022-02-21"),
-    units = "years",
-    round_down = TRUE
-  ), NA_real_)
-  expect_equal(age_calculate(
-    as.Date("2021-02-01"),
-    as.Date(c(NA)),
-    units = "years",
-    round_down = TRUE
-  ), NA_real_)
+  expect_equal(
+    age_calculate(
+      as.Date(c(NA)),
+      as.Date("2022-02-21"),
+      units = "years",
+      round_down = TRUE
+    ),
+    NA_real_
+  )
+  expect_equal(
+    age_calculate(
+      as.Date("2021-02-01"),
+      as.Date(c(NA)),
+      units = "years",
+      round_down = TRUE
+    ),
+    NA_real_
+  )
 })
 
 test_that("Vectorized inputs of unequal lengths", {
-  expect_equal(age_calculate(
-    as.Date(c("2021-02-01", "2020-02-29")),
-    as.Date("2022-02-21"),
-    units = "years",
-    round_down = TRUE
-  ), c(1, 1))
+  expect_equal(
+    age_calculate(
+      as.Date(c("2021-02-01", "2020-02-29")),
+      as.Date("2022-02-21"),
+      units = "years",
+      round_down = TRUE
+    ),
+    c(1, 1)
+  )
 
-  expect_equal(age_calculate(
-    as.Date("2021-02-21"),
-    as.Date(c("2022-02-01", "2021-02-28")),
-    units = "years",
-    round_down = TRUE
-  ), c(0, 0))
+  expect_equal(
+    age_calculate(
+      as.Date("2021-02-21"),
+      as.Date(c("2022-02-01", "2021-02-28")),
+      units = "years",
+      round_down = TRUE
+    ),
+    c(0, 0)
+  )
 })
 
 test_that("Age is calculated correctly for all units", {
@@ -172,77 +190,89 @@ test_that("Leap year calculation with round_down = FALSE", {
 })
 
 test_that("Age is calculated correctly for a dataframe", {
-  expect_equal(age_calculate(
-    as.Date(
-      c(
-        "1933-01-01",
-        "1940-01-01",
-        "1962-01-01"
+  expect_equal(
+    age_calculate(
+      as.Date(
+        c(
+          "1933-01-01",
+          "1940-01-01",
+          "1962-01-01"
+        )
+      ),
+      as.Date(
+        c(
+          "1950-01-01",
+          "2000-01-01",
+          "2020-01-01"
+        )
       )
     ),
-    as.Date(
-      c(
-        "1950-01-01",
-        "2000-01-01",
-        "2020-01-01"
-      )
-    )
-  ), c(17, 60, 58))
+    c(17, 60, 58)
+  )
 })
 
 test_that("Return warning if age is less than 0", {
-  expect_warning(age_calculate(
-    as.Date(
-      c(
-        "1960-01-01",
-        "2010-01-01",
-        "1962-01-01"
+  expect_warning(
+    age_calculate(
+      as.Date(
+        c(
+          "1960-01-01",
+          "2010-01-01",
+          "1962-01-01"
+        )
+      ),
+      as.Date(
+        c(
+          "1950-01-01",
+          "2000-01-01",
+          "2020-01-01"
+        )
       )
     ),
-    as.Date(
-      c(
-        "1950-01-01",
-        "2000-01-01",
-        "2020-01-01"
-      )
-    )
-  ), regexp = "There are ages less than 0\\.$")
+    regexp = "There are ages less than 0\\.$"
+  )
 })
 
 test_that("Return warning if age is greater than 130", {
-  expect_warning(age_calculate(
-    as.Date(
-      c(
-        "1889-01-01",
-        "1940-01-01",
-        "1962-01-01"
+  expect_warning(
+    age_calculate(
+      as.Date(
+        c(
+          "1889-01-01",
+          "1940-01-01",
+          "1962-01-01"
+        )
+      ),
+      as.Date(
+        c(
+          "2020-01-01",
+          "2000-01-01",
+          "2020-01-01"
+        )
       )
     ),
-    as.Date(
-      c(
-        "2020-01-01",
-        "2000-01-01",
-        "2020-01-01"
-      )
-    )
-  ), regexp = "There are ages greater than 130 years\\.$")
-  expect_warning(age_calculate(
-    as.Date(
-      c(
-        "1889-01-01",
-        "1940-01-01",
-        "1962-01-01"
-      )
+    regexp = "There are ages greater than 130 years\\.$"
+  )
+  expect_warning(
+    age_calculate(
+      as.Date(
+        c(
+          "1889-01-01",
+          "1940-01-01",
+          "1962-01-01"
+        )
+      ),
+      as.Date(
+        c(
+          "2020-01-01",
+          "2000-01-01",
+          "2020-01-01"
+        )
+      ),
+      units = "months"
     ),
-    as.Date(
-      c(
-        "2020-01-01",
-        "2000-01-01",
-        "2020-01-01"
-      )
-    ),
-    units = "months"
-  ), regexp = "There are ages greater than 130 years\\.$")
+    regexp = "There are ages greater than 130 years\\.$"
+  )
 })
 
 test_that("Timezone differences are handled correctly", {

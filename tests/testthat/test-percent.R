@@ -33,19 +33,37 @@ test_that("as_percent works correctly", {
 })
 
 test_that("as_percent handles non-numeric input", {
-  expect_error(as_percent("not a number"), regexp = "must be a <numeric> vector, not a <character> vector")
-  expect_error(as_percent(list(1, 2, 3)), regexp = "must be a <numeric> vector, not a <list> vector")
+  expect_error(
+    as_percent("not a number"),
+    regexp = "must be a <numeric> vector, not a <character> vector"
+  )
+  expect_error(
+    as_percent(list(1, 2, 3)),
+    regexp = "must be a <numeric> vector, not a <list> vector"
+  )
 })
 
 test_that("round_half_up handles non-numeric input", {
-  expect_error(round_half_up("not a number"), regexp = "must be a <numeric> vector, not a <character> vector")
-  expect_error(round_half_up(list(1, 2, 3)), regexp = "must be a <numeric> vector, not a <list> vector")
+  expect_error(
+    round_half_up("not a number"),
+    regexp = "must be a <numeric> vector, not a <character> vector"
+  )
+  expect_error(
+    round_half_up(list(1, 2, 3)),
+    regexp = "must be a <numeric> vector, not a <list> vector"
+  )
 })
 
 
 test_that("signif_half_up handles non-numeric input", {
-  expect_error(signif_half_up("not a number"), regexp = "must be a <numeric> vector, not a <character> vector")
-  expect_error(signif_half_up(list(1, 2, 3)), regexp = "must be a <numeric> vector, not a <list> vector")
+  expect_error(
+    signif_half_up("not a number"),
+    regexp = "must be a <numeric> vector, not a <character> vector"
+  )
+  expect_error(
+    signif_half_up(list(1, 2, 3)),
+    regexp = "must be a <numeric> vector, not a <list> vector"
+  )
 })
 
 
@@ -144,7 +162,6 @@ test_that("rounding and recycling", {
     signif_half_up(numeric(), digits = 2),
     numeric()
   )
-
 
   # Recycling of digits
 

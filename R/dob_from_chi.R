@@ -131,7 +131,8 @@ dob_from_chi <- function(
         chi_number,
         check_mod11 = check_mod11,
         check_mod10 = check_mod10
-      ) == "Valid CHI",
+      ) ==
+        "Valid CHI",
       chi_number,
       NA_character_
     )

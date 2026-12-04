@@ -19,8 +19,10 @@
 #' @export
 extract_fin_year <- function(date) {
   if (!inherits(date, c("Date", "POSIXt"))) {
-    cli::cli_abort("{.arg date} must be a {.cls Date} or {.cls POSIXt} vector,
-                   not a {.cls {class(date)}} vector.")
+    cli::cli_abort(
+      "{.arg date} must be a {.cls Date} or {.cls POSIXt} vector,
+                   not a {.cls {class(date)}} vector."
+    )
   }
 
   # Note: lubridate year and month coerce to double

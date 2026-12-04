@@ -13,3 +13,4 @@
 ^revdep$
 ^doc$
 ^Meta$
+^air\.toml$

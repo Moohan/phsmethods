@@ -45,7 +45,9 @@ qtr <- function(date, format = c("long", "short")) {
   format <- match.arg(format)
 
   if (!inherits(date, c("Date", "POSIXct"))) {
-    cli::cli_abort("{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector.")
+    cli::cli_abort(
+      "{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector."
+    )
   }
 
   quarter_num <- lubridate::quarter(date)
@@ -97,7 +99,9 @@ qtr_end <- function(date, format = c("long", "short")) {
   format <- match.arg(format)
 
   if (!inherits(date, c("Date", "POSIXct"))) {
-    cli::cli_abort("{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector.")
+    cli::cli_abort(
+      "{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector."
+    )
   }
 
   quarter_num <- lubridate::quarter(date)
@@ -149,7 +153,9 @@ qtr_next <- function(date, format = c("long", "short")) {
   format <- match.arg(format)
 
   if (!inherits(date, c("Date", "POSIXct"))) {
-    cli::cli_abort("{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector.")
+    cli::cli_abort(
+      "{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector."
+    )
   }
 
   quarter_num <- lubridate::quarter(date)
@@ -201,7 +207,9 @@ qtr_prev <- function(date, format = c("long", "short")) {
   format <- match.arg(format)
 
   if (!inherits(date, c("Date", "POSIXct"))) {
-    cli::cli_abort("{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector.")
+    cli::cli_abort(
+      "{.arg date} must be a {.cls Date} or {.cls POSIXct} vector, not a {.cls {class(date)}} vector."
+    )
   }
 
   quarter_num <- lubridate::quarter(date)
